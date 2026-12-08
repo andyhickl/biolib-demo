@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html data-public="1" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Evaluation: independent verification of atlas claims</title>
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="bar-row">
+    <a href="index.html" class="start-over"><span aria-hidden="true">←</span> Back to the claims</a>
+    <span class="bar-title">Evaluation</span>
+    <div class="bar-tools"><a class="glossary-link about-link" href="about.html">About</a></div>
+  </div>
+</header>
+
+<main class="wrap about-page" id="main">
+  <p class="eyebrow">BioLib prototype · measured on the gold standard</p>
+  <h1>How well does the pipeline decide?</h1>
+  <p class="lede">Every number on this page is counted now from three files: the gold standard claims with their
+    labels, the outcome the pipeline's last benchmark saved for each claim, and a label for the best outcome a correct
+    checker could reach. When a file changes, the numbers change.</p>
+  <p class="small" id="ev-state" role="status">Counting…</p>
+
+  <div id="ev-body" hidden>
+    <section aria-labelledby="ev-head-h">
+      <h2 id="ev-head-h">The headline</h2>
+      <dl class="gold-sum" id="ev-headline"></dl>
+      <p class="small" id="ev-basis"></p>
+    </section>
+
+    <section aria-labelledby="ev-three-h">
+      <h2 id="ev-three-h">Three answers: accept, contradict, or leave undecided</h2>
+      <p>A claim can hold, fail, or be one that this data cannot settle. The right answer for the third kind is to stop
+        and say which part could not be checked. Rows are the right answer; columns are what the pipeline did. The
+        diagonal is agreement.</p>
+      <div class="table-scroll"><table class="about-table ev-matrix" id="ev-matrix"></table></div>
+      <p class="small" id="ev-matrix-note"></p>
+    </section>
+
+    <section aria-labelledby="ev-dec-h">
+      <h2 id="ev-dec-h">Can it tell what is decidable?</h2>
+      <p>Here the question is only whether the pipeline gave a verdict (accepted or contradicted) on the claims that
+        can be decided, and held back on the ones that cannot.</p>
+      <div class="table-scroll"><table class="about-table" id="ev-decidability"></table></div>
+    </section>
+
+    <section aria-labelledby="ev-inf-h">
+      <h2 id="ev-inf-h">Is each answer right when it gives it?</h2>
+      <p>Precision: of the claims given this answer, how many should have had it. Recall: of the claims that should
+        have had this answer, how many got it.</p>
+      <div class="table-scroll"><table class="about-table" id="ev-inference"></table></div>
+    </section>
+
+    <section aria-labelledby="ev-by-h">
+      <h2 id="ev-by-h">By kind of claim and where it came from</h2>
+      <div class="table-scroll"><table class="about-table" id="ev-by"></table></div>
+    </section>
+
+    <section aria-labelledby="ev-miss-h">
+      <h2 id="ev-miss-h">The claims it did not get right</h2>
+      <p class="small" id="ev-miss-note"></p>
+      <div class="table-scroll"><table class="about-table" id="ev-miss"></table></div>
+    </section>
+
+    <section aria-labelledby="ev-cav-h">
+      <h2 id="ev-cav-h">What these numbers do not show</h2>
+      <ul id="ev-caveats"></ul>
+    </section>
+  </div>
+</main>
+<script src="static/evaluation.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html data-public="1" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>About: independent verification of atlas claims</title>
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <div class="bar-row">
+    <a href="index.html" class="start-over"><span aria-hidden="true">←</span> Back to the claims</a>
+    <span class="bar-title">About this prototype</span>
+    <div class="bar-tools"><a class="glossary-link about-link" href="evaluation.html">Evaluation</a></div>
+  </div>
+</header>
+
+<main class="wrap about-page" id="main">
+  <p class="eyebrow">BioLib prototype</p>
+  <h1>What this checks, and how</h1>
+  <p class="lede">AI agents now analyse biological data and write up what they found. BioLib checks those write-ups
+    one claim at a time, without trusting whoever wrote them. It is a small library of definitions and rules for
+    stating claims about a cell atlas in a formal language (Lean 4), with a checker built around it.</p>
+  <p class="lede">For each sentence it keeps three questions apart: what the sentence means, whether the facts it
+    rests on hold in the data, and whether its conclusion follows from those facts.</p>
+
+  <nav class="about-toc" aria-label="On this page">
+    <a href="#pipeline">The pipeline</a><a href="#trust">What is trusted</a><a href="#levels">What a result says</a>
+    <a href="#claims">The claims on the start page</a><a href="#limits">What has not been done</a><a href="#glossary">Glossary</a>
+  </nav>
+
+  <section aria-labelledby="pipeline">
+    <h2 id="pipeline">The pipeline</h2>
+    <p>A claim goes through the stages in order. A stage that cannot go on stops the claim and says why; the later
+      stages are then not run.</p>
+    <ol class="pipe" id="pipe"><li class="small">Reading the stage descriptions…</li></ol>
+  </section>
+
+  <section aria-labelledby="trust">
+    <h2 id="trust">What is trusted, and what is not</h2>
+    <table class="about-table">
+      <thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Trusted?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The model (autoformalizer)</th><td>Writes the formal statement and proposes the derivation.</td>
+          <td>No. Nothing it writes is taken as true. Its statement is compared with the sentence, and its derivation is
+            checked by the kernel.</td></tr>
+        <tr><th scope="row">Data checkers</th><td>Compute each fact from the pinned dataset under a fixed protocol and
+          issue a certificate, or report that the data contradict the fact.</td>
+          <td>Yes, as code that can be read and rerun. A certificate names the data, the protocol and the numbers.</td></tr>
+        <tr><th scope="row">The kernel (Lean 4)</th><td>Checks that the conclusion follows from the certified facts and the
+          listed assumptions by the rules of the library.</td><td>Yes. This is the small part everything else rests on.</td></tr>
+        <tr><th scope="row">The library</th><td>The definitions and rules a derivation may use.</td>
+          <td>Yes, and it is the part a scientist most needs to review. Every rule a result used is listed with the result.</td></tr>
+        <tr><th scope="row">Fidelity</th><td>Whether the formal statement says what the sentence said.</td>
+          <td>Decided by a person. In the saved runs shown here it was assumed, not reviewed, and every result says so.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="levels">
+    <h2 id="levels">What a result says</h2>
+    <p>A claim ends at one of three levels. The level is the result; the words in the start page's table only group it.</p>
+    <dl class="about-levels">
+      <dt>Verified</dt><dd>Every fact was certified from the data and the kernel checked the derivation, with no assumption.</dd>
+      <dt>Established under listed assumptions</dt><dd>The same, except that the result rests on assumptions, each listed:
+        a premise no checker can test, a reading of a word that nobody reviewed, or fidelity that was assumed.</dd>
+      <dt>Neither</dt><dd>Everything else, with the reason in the claim's own terms. The data may contradict a fact the
+        claim rests on, the opposite of the claim may have been derived, the conclusion may follow only with a premise
+        the claim did not state, or part of the sentence may not be decidable from this dataset.</dd>
+    </dl>
+    <p>“Not accepted” is not “false”. A claim that is left undecided has not been shown wrong, and an accepted claim with
+      assumptions is only as good as those assumptions. The start page groups levels into four outcomes: accepted,
+      contradicted or refuted, undecided, and stopped.</p>
+  </section>
+
+  <section aria-labelledby="claims">
+    <h2 id="claims">The claims on the start page</h2>
+    <dl class="about-levels">
+      <dt>Reference and sample claims</dt><dd>Claims written to test the pipeline. Each reference claim was built true or
+        built false, so the right result is known by construction.</dd>
+      <dt>Gold standard</dt><dd>Claims whose label, “accept” or “not accept”, was fixed beforehand from numbers computed by
+        separate code. The set is held out: it measures the pipeline and nothing is tuned to it. Each has a saved run to open.</dd>
+      <dt>Extracted from a source</dt><dd>Sentences a model picked out of one paper and several analysis write-ups, with the
+        result of an earlier run where there is one. Most stop early or end undecided today.</dd>
+    </dl>
+    <p>“Open saved run” replays a run that was saved earlier and computes nothing. “Run live” runs the pipeline now; it
+      needs the atlas data and model access, so it works only in the local app.</p>
+  </section>
+
+  <section aria-labelledby="limits">
+    <h2 id="limits">What has not been done</h2>
+    <ul>
+      <li>No scientist has reviewed the library's definitions, the gold labels, or the rules for reading graded words.</li>
+      <li>Fidelity was assumed in the saved runs. No person compared each formal statement with its sentence.</li>
+      <li>The data is one release of one atlas, and most checks use one dissection of it.</li>
+      <li>The gold results were assembled from several partial reruns, not from one run of all the claims on one version of the code.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="glossary">
+    <h2 id="glossary">Glossary</h2>
+    <p class="small">Every term the pages use. A term that is a link on another page opens here.</p>
+    <div id="about-glossary"><p class="small">Reading the glossary…</p></div>
+  </section>
+</main>
+<script src="static/about.js" defer></script>
+</body>
+</html>

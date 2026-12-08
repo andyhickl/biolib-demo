@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html data-public="1" lang="en" class="view-simple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Independent verification of atlas claims</title>
+<meta name="claude:search" content="A read-only copy of a prototype that checks written claims about a mouse brain cell atlas in six stages. Pick a reference claim to step through a saved run, or browse the gold standard claims with the outcome the checker reached for each. Nothing is computed on this page.">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body class="mode-home">
+<a class="skip" href="#main">Skip to the content</a>
+
+<!-- Always on screen: Start over, the stages of the open run, and the three display switches. -->
+<header class="bar" id="bar">
+  <div class="bar-row">
+    <button type="button" id="start-over" class="start-over" title="Close the run and go back to the top of the claim gallery">
+      <span aria-hidden="true">↑</span> Start over</button>
+    <span class="bar-title" id="bar-title">Independent verification of atlas claims</span>
+    <span class="bar-run" id="bar-run" hidden>
+      <span class="bar-claim" id="bar-claim"></span>
+      <nav class="rail" aria-label="Stages of this run"><ol id="rail"></ol></nav>
+      <a class="bar-verdict" id="bar-verdict" href="#verdict-top" hidden></a>
+    </span>
+    <div class="bar-tools">
+      <button type="button" class="linkish glossary-link" id="glossary-open" aria-haspopup="dialog">Glossary</button>
+      <a class="glossary-link about-link" href="evaluation.html">Evaluation</a>
+      <a class="glossary-link about-link" href="about.html">About</a>
+    </div>
+  </div>
+</header>
+
+<div class="masthead home-only">
+  <div class="wrap">
+    <p class="eyebrow">BioLib prototype · public copy · saved results only</p>
+    <h1 id="top-h" tabindex="-1">Independent verification of atlas claims</h1>
+    <p class="lede">AI agents now analyse biological data and write up what they found. BioLib checks those write-ups
+      one claim at a time. For each sentence it asks three things: are the facts it rests on true in the data, does its
+      conclusion follow from them, and what does it take for granted?</p>
+    <p class="lede xp">BioLib is a small library of definitions and rules for stating claims about a cell atlas in a
+      formal language, with a checker built around it. A model translates the sentence, but never decides whether it
+      holds. The test data is one public atlas of mouse brain cell types.</p>
+    <p class="server adv" id="server-state" role="status">Checking the server…</p>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <section class="chooser home-only" aria-labelledby="choose-h">
+    <h2 id="choose-h">Claims</h2>
+    <p class="sections-intro">Pick a claim to see how it was checked. “Open saved run” replays a check that was saved;
+      “Run live” checks the claim again now.</p>
+    <form class="freetext" id="freetext" aria-labelledby="free-h">
+      <h3 id="free-h"><label for="free-prose">Run a claim of your own</label></h3>
+      <textarea id="free-prose" rows="2" maxlength="2000" disabled aria-describedby="free-note"
+        placeholder="For example: Gad1 is expressed in Sst GABAergic neurons in visual cortex (VIS dissection)."></textarea>
+      <p class="small free-from" id="free-from" hidden></p>
+      <div class="freetext-row">
+        <p class="note" id="free-note"></p>
+        <button type="submit" id="free-go" disabled>Run this claim</button>
+      </div>
+    </form>
+
+    <p class="small" id="cat-state" role="status">Reading the claims…</p>
+    <div id="cat-body" hidden>
+      <div class="ex-filters" id="cat-filters">
+        <label>Search <input type="search" id="cat-q" placeholder="text in the claim, or an id" autocomplete="off"></label>
+        <label>Source <select id="cat-set"></select></label>
+        <label>Kind <select id="cat-kind"></select></label>
+        <label>Label <select id="cat-label"></select></label>
+        <label>Pipeline's outcome <select id="cat-outcome"></select></label>
+        <label>Agrees with the label <select id="cat-match">
+          <option value="">any</option><option value="yes">yes</option><option value="no">no</option><option value="none">no label or no result</option></select></label>
+        <label>Saved run <select id="cat-saved">
+          <option value="">any</option><option value="yes">has one</option><option value="no">none</option></select></label>
+        <label>Fit to check <select id="cat-fit">
+          <option value="">any</option><option value="yes">labelled fit</option><option value="no">labelled not fit</option><option value="none">not labelled</option></select></label>
+        <button type="button" class="linkish" id="cat-clear">Clear filters</button>
+      </div>
+
+      <p class="src-count" id="cat-count" role="status"></p>
+      <div class="table-scroll">
+        <table class="gold-table" id="cat-table">
+          <thead><tr>
+            <th scope="col">Id</th><th scope="col">Claim</th><th scope="col">Source</th><th scope="col">Kind</th>
+            <th scope="col">Label</th><th scope="col">Pipeline's outcome</th><th scope="col">Agrees</th><th scope="col"><span class="sr-only">Actions</span></th>
+          </tr></thead>
+          <tbody id="cat-rows"></tbody>
+        </table>
+      </div>
+      <div class="ex-pager" id="cat-pager" hidden>
+        <button type="button" id="cat-prev">Previous</button>
+        <span class="small" id="cat-range"></span>
+        <button type="button" id="cat-next">Next</button>
+      </div>
+    </div>
+
+    <details class="options-box">
+      <summary>Options for live runs and display</summary>
+      <div class="options">
+        <label class="check"><input type="checkbox" id="opt-live" checked>
+          <span>In a live run, pause at stage 3 so I review fidelity myself</span></label>
+        <label class="check"><input type="checkbox" id="opt-gloss" checked>
+          <span>Show atlas names beside Lean constants</span></label>
+        <span class="mode" id="mode-box" hidden>
+          <label for="opt-mode">Statement and derivation of a reference claim from</label>
+          <select id="opt-mode" aria-describedby="mode-note"><option value="gold">gold files</option><option value="model">the model</option></select>
+          <span class="small" id="mode-note">“The model” sends the prose and the library's signatures to the model API and costs money unless the answer is cached.</span>
+        </span>
+      </div>
+    </details>
+
+
+    <p class="label-link"><a href="/label">Label fitness by hand</a>: say, for each of 120 extracted sentences, whether
+      the pipeline should check it at all.</p>
+  </section>
+
+  <section class="run" id="run" aria-labelledby="run-h" hidden>
+    <div class="run-head">
+      <p class="eyebrow" id="run-meta"></p>
+      <h2 id="run-h" class="prose" tabindex="-1"></h2>
+      <div id="replay-banner" class="replay-banner" hidden></div>
+      <div id="verdict-top-box"></div>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+    <p class="run-end"><button type="button" id="start-over-end"><span aria-hidden="true">↑</span> Start over</button></p>
+  </section>
+</main>
+
+<footer class="wrap foot xp">
+  <p>A claim is accepted at one of two levels, “verified” or “established under listed assumptions”. Otherwise it is not
+    accepted, and the level says why. <a href="about.html">About BioLib and the pipeline</a>.</p>
+</footer>
+
+<dialog id="glossary" class="glossary" aria-labelledby="glossary-h">
+  <div class="glossary-head">
+    <h2 id="glossary-h">Glossary</h2>
+    <button type="button" id="glossary-close">Close</button>
+  </div>
+  <p class="small">Every term this page uses, in one place. A term that is a link opens the same definition on the About page.</p>
+  <div id="glossary-body"></div>
+</dialog>
+<div class="sr-only" aria-live="polite" id="announce"></div>
+<script src="static/app.js" defer></script>
+</body>
+</html>
